@@ -90,7 +90,7 @@ const Navbar = () => {
                 href={link.href}
                 onClick={() => setIsOpen(false)}
                 className={`block px-3 py-2 rounded-md text-base font-medium ${
-                   link.highlight 
+                    link.highlight 
                       ? 'bg-blue-600 text-white' 
                       : 'text-slate-300 hover:text-white hover:bg-slate-800'
                 }`}
@@ -183,9 +183,15 @@ const BuildFest = () => {
               ))}
             </div>
 
-            <button className="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-bold rounded-xl shadow-lg shadow-blue-900/20 transition-all transform hover:scale-105">
+            {/* UPDATED BUTTON LINK HERE */}
+            <a 
+              href="https://tally.so/r/kddpxM" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-bold rounded-xl shadow-lg shadow-blue-900/20 transition-all transform hover:scale-105 inline-flex justify-center items-center"
+            >
               Secure Your Spot Now
-            </button>
+            </a>
           </div>
 
           {/* Right Card / Visual */}
@@ -369,6 +375,12 @@ const Footer = () => {
 // --- Main App ---
 
 export default function App() {
+  
+  // This effect updates the website title when the site loads
+  useEffect(() => {
+    document.title = "Azeno Community | Premiers BuildFest";
+  }, []);
+
   return (
     <div className="min-h-screen bg-slate-950 text-slate-200 selection:bg-blue-500/30 font-sans">
       <Navbar />
